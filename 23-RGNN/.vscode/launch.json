@@ -1,0 +1,54 @@
+{
+  // 使用 IntelliSense 了解相关属性。 
+  // 悬停以查看现有属性的描述。
+  // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "train",
+      "type": "python",
+      "request": "launch",
+      "program": "train.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--dataset", "cell",
+        "--batch_size", "128",
+        "--num_layers", "2",
+        "--dim", "16",
+        "--word_dim", "16",
+        "--hidd_dim", "8",
+        "--factors", "8",
+        "--lr", "0.005",
+        "--l2_re", "0.01",
+        "--epochs", "100",
+        "--dropout", "0"
+      ],
+      "cwd": "${workspaceFolder}/model",
+      "justMyCode": true
+    },
+    {
+      "name": "数据预处理",
+      "type": "python",
+      "request": "launch",
+      "program": "data_process.py",
+      "console": "integratedTerminal",
+      "args": [
+        "cds",
+      ],
+      "cwd": "${workspaceFolder}/model",
+      "justMyCode": true
+    },
+    {
+      "name": "数据预处理 图",
+      "type": "python",
+      "request": "launch",
+      "program": "data_gp.py",
+      "console": "integratedTerminal",
+      "args": [
+        "cds",
+      ],
+      "cwd": "${workspaceFolder}/model",
+      "justMyCode": true
+    },
+  ]
+}
